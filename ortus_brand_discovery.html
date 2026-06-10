@@ -1,0 +1,882 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ortus School Dance · Brand Discovery</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Montserrat:wght@300;400;500&family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300&family=Libre+Baskerville:ital,wght@0,400;1,400&family=Space+Grotesk:wght@300;400;500&family=Italiana&family=Poppins:wght@300;400;500&family=Barlow:wght@300;400;500&family=Josefin+Sans:wght@300;400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --ink: #f0ede8;
+    --ink-light: #a09890;
+    --ink-faint: #5a5550;
+    --surface: #111110;
+    --white: #1a1918;
+    --border: #2e2c2a;
+    --border-focus: #c8b99a;
+    --accent: #c8b99a;
+    --selected-bg: #2a2620;
+    --selected-border: #c8b99a;
+    --radius: 4px;
+    --radius-lg: 8px;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 300;
+    background: var(--surface);
+    color: var(--ink);
+    font-size: 14px;
+    line-height: 1.8;
+    min-height: 100vh;
+  }
+
+  .page-header {
+    border-bottom: 1px solid var(--border);
+    padding: 56px 0 44px;
+    text-align: center;
+    background: var(--surface);
+  }
+
+  .eyebrow {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+    margin-bottom: 16px;
+  }
+
+    .page-header h1 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(36px, 7vw, 68px);
+    font-weight: 400;
+    letter-spacing: 0.18em;
+    color: var(--ink);
+    line-height: 1.0;
+    margin-bottom: 20px;
+    white-space: nowrap;
+  }
+
+    .page-header p {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 300;
+    font-size: 13px;
+    color: var(--ink-mid);
+    max-width: 460px;
+    margin: 0 auto 28px;
+    line-height: 1.9;
+    letter-spacing: 0.04em;
+  }
+
+  .container {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+
+  .progress-wrap {
+    padding: 16px 0;
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+
+  .progress-inner {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 0 24px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .progress-bar {
+    flex: 1;
+    height: 2px;
+    background: var(--border);
+    border-radius: 2px;
+    overflow: hidden;
+  }
+
+  .progress-fill {
+    height: 100%;
+    background: var(--accent);
+    border-radius: 2px;
+    transition: width 0.4s ease;
+    width: 0%;
+  }
+
+  .progress-label {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+    white-space: nowrap;
+  }
+
+  .form-body { padding: 56px 0 80px; }
+
+  .section {
+    margin-bottom: 64px;
+    padding-bottom: 64px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .section:last-of-type { border-bottom: none; }
+
+  .section-header { margin-bottom: 36px; }
+
+  .section-num {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+    margin-bottom: 8px;
+  }
+
+    .section-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 38px;
+    font-weight: 400;
+    color: var(--ink);
+    line-height: 1.0;
+    letter-spacing: 0.1em;
+  }
+
+  .field { margin-bottom: 28px; }
+
+    .field label {
+    display: block;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 9px;
+    font-weight: 500;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+    margin-bottom: 10px;
+  }
+
+  .field textarea,
+  .field input[type="text"],
+  .field input[type="email"] {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    font-family: 'Montserrat', sans-serif;
+    font-size: 14px;
+    color: var(--ink);
+    background: var(--bg-2);
+    resize: vertical;
+    transition: border-color 0.15s;
+    outline: none;
+    line-height: 1.6;
+  }
+
+  .field textarea:focus,
+  .field input:focus {
+    border-color: var(--border-focus);
+  }
+
+  .field textarea { min-height: 72px; }
+
+  .field .hint {
+    font-size: 12px;
+    color: var(--ink-faint);
+    margin-top: 6px;
+  }
+
+  /* WORDS */
+  .word-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+    .word-chip {
+    padding: 7px 16px;
+    border: 1px solid var(--border);
+    border-radius: 100px;
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 300;
+    font-size: 12px;
+    letter-spacing: 0.06em;
+    color: var(--ink-mid);
+    background: transparent;
+    cursor: pointer;
+    transition: all 0.15s;
+    user-select: none;
+  }
+
+  .word-chip:hover { border-color: var(--ink); color: var(--ink); }
+
+  .word-chip.sel {
+    background: var(--selected-bg);
+    border-color: var(--selected-border);
+    color: var(--accent);
+  }
+
+    .sel-count {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 300;
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    color: var(--ink-faint);
+    margin-bottom: 14px;
+  }
+
+  /* COLOR PALETTES */
+  .palette-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    gap: 12px;
+  }
+
+  .palette-card {
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 14px;
+    cursor: pointer;
+    transition: border-color 0.15s;
+    background: var(--white);
+  }
+
+  .palette-card:hover { border-color: #aaa; }
+  .palette-card.sel { border-color: var(--selected-border); background: var(--selected-bg); }
+
+  .palette-swatches {
+    display: flex;
+    height: 32px;
+    border-radius: var(--radius);
+    overflow: hidden;
+    margin-bottom: 10px;
+  }
+
+  .palette-swatches span { flex: 1; }
+
+    .palette-name {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    color: var(--ink);
+    margin-bottom: 3px;
+  }
+
+    .palette-desc { font-family: 'Montserrat', sans-serif; font-weight: 300; font-size: 10px; letter-spacing: 0.04em; color: var(--ink-faint); }
+
+  .custom-colors {
+    margin-top: 20px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+
+  .color-pick {
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 10px 12px;
+    background: var(--white);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .color-pick input[type="color"] {
+    width: 28px;
+    height: 28px;
+    border: none;
+    background: none;
+    cursor: pointer;
+    border-radius: 50%;
+    padding: 0;
+  }
+
+  .color-pick input[type="text"] {
+    flex: 1;
+    border: none;
+    font-size: 13px;
+    color: var(--ink);
+    background: none;
+    outline: none;
+    padding: 0;
+    font-family: 'DM Sans', sans-serif;
+  }
+
+  .color-pick-label {
+    font-size: 11px;
+    color: var(--ink-faint);
+    margin-bottom: 6px;
+  }
+
+  /* FONT SELECTOR */
+  .font-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+
+  @media (max-width: 500px) { .font-grid { grid-template-columns: 1fr; } }
+
+  .font-card {
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 20px 16px 14px;
+    cursor: pointer;
+    transition: border-color 0.15s;
+    background: var(--white);
+  }
+
+  .font-card:hover { border-color: #aaa; }
+  .font-card.sel { border-color: var(--ink); background: var(--selected-bg); }
+
+  .font-preview {
+    font-size: 28px;
+    font-weight: 400;
+    color: var(--ink);
+    line-height: 1.1;
+    margin-bottom: 10px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .font-meta { display: flex; justify-content: space-between; align-items: flex-end; }
+
+    .font-name {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 9px;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--ink-mid);
+  }
+
+    .font-style-tag { font-family: 'Montserrat', sans-serif; font-weight: 300; font-size: 10px; letter-spacing: 0.04em; color: var(--ink-faint); }
+
+    .font-sel-hint {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 300;
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    color: var(--ink-faint);
+    margin-bottom: 14px;
+  }
+
+  /* SUBMIT */
+  .submit-area {
+    padding: 48px 0;
+    text-align: center;
+    border-top: 1px solid var(--border);
+  }
+
+    .submit-note {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 300;
+    font-size: 12px;
+    letter-spacing: 0.06em;
+    color: var(--ink-faint);
+    margin-bottom: 28px;
+    line-height: 1.9;
+  }
+
+    .btn-send {
+    display: inline-block;
+    padding: 14px 52px;
+    background: var(--accent);
+    color: #111110;
+    border: none;
+    border-radius: var(--radius);
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 20px;
+    font-weight: 400;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: opacity 0.15s;
+  }
+
+  .btn-send:hover { opacity: 0.8; }
+
+  .email-field {
+    max-width: 360px;
+    margin: 0 auto 24px;
+  }
+
+  .email-field label {
+    display: block;
+    font-size: 12px;
+    color: var(--ink-light);
+    margin-bottom: 8px;
+    font-weight: 500;
+  }
+
+  .divider-line {
+    width: 40px;
+    height: 1px;
+    background: var(--border);
+    margin: 0 auto 48px;
+  }
+</style>
+</head>
+<body>
+
+<header class="page-header">
+  <div class="eyebrow">Brand Discovery · 2026</div>
+  <h1>Ortus School Dance</h1>
+  <p>Este questionário serve de base para construir a identidade visual e a comunicação da tua marca. Não há respostas certas ou erradas. Quanto mais honesta for a tua visão, melhor o resultado.</p>
+  <p style="margin-top:20px; font-family:'Montserrat',sans-serif; font-size:9px; letter-spacing:0.2em; text-transform:uppercase; color:#5a5550;">Tratamento criativo por <span style="color:#c8b99a;">creative.bymary</span></p>
+</header>
+
+<div class="progress-wrap">
+  <div class="progress-inner">
+    <div class="progress-bar"><div class="progress-fill" id="prog"></div></div>
+    <span class="progress-label" id="prog-label">0% completo</span>
+  </div>
+</div>
+
+<div class="form-body">
+<div class="container">
+
+  <!-- 1. VISÃO -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-num">01</div>
+      <h2 class="section-title">Visão do Projeto</h2>
+    </div>
+    <div class="field">
+      <label>Como descreverias a Ortus School Dance numa frase?</label>
+      <textarea id="q1" placeholder="Ex: Uma escola onde crianças descobrem quem são através da dança..."></textarea>
+    </div>
+    <div class="field">
+      <label>Porque decidiste criar esta escola?</label>
+      <textarea id="q2" placeholder="A tua motivação pessoal..."></textarea>
+    </div>
+    <div class="field">
+      <label>Qual é a visão a longo prazo para a Ortus?</label>
+      <textarea id="q3" placeholder="Ex: Ser a referência regional no ensino de dança para jovens..."></textarea>
+    </div>
+    <div class="field">
+      <label>Como gostarias que a escola fosse reconhecida daqui a 5 anos?</label>
+      <textarea id="q4" placeholder=""></textarea>
+    </div>
+  </div>
+
+  <!-- 2. PROPÓSITO -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-num">02</div>
+      <h2 class="section-title">Propósito e Impacto</h2>
+    </div>
+    <div class="field">
+      <label>Que impacto gostarias de criar nos teus alunos?</label>
+      <textarea id="q5" placeholder="Além da técnica, que transformação humana?"></textarea>
+    </div>
+    <div class="field">
+      <label>Qual é a principal transformação que a Ortus pretende proporcionar?</label>
+      <textarea id="q6" placeholder=""></textarea>
+    </div>
+  </div>
+
+  <!-- 3. PÚBLICO -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-num">03</div>
+      <h2 class="section-title">Público-Alvo</h2>
+    </div>
+    <div class="field">
+      <label>Quem são os alunos ideais para a Ortus?</label>
+      <textarea id="q7" placeholder="Idades, perfil, zona geográfica..."></textarea>
+    </div>
+    <div class="field">
+      <label>O que procurariam numa escola de dança como a Ortus?</label>
+      <textarea id="q8" placeholder="Qualidade, ambiente, modalidades, valores..."></textarea>
+    </div>
+    <div class="field">
+      <label>Quais são as principais preocupações ou necessidades dos pais?</label>
+      <textarea id="q9" placeholder="Segurança, progressão, horários, preço..."></textarea>
+    </div>
+  </div>
+
+  <!-- 4. POSICIONAMENTO -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-num">04</div>
+      <h2 class="section-title">Posicionamento</h2>
+    </div>
+    <div class="field">
+      <label>O que torna a Ortus diferente de outras escolas de dança?</label>
+      <textarea id="q10" placeholder="O que só a Ortus oferece..."></textarea>
+    </div>
+    <div class="field">
+      <label>Se tivesses de resumir a Ortus em 3 palavras, quais seriam?</label>
+      <textarea id="q11" placeholder="Ex: transformadora, rigorosa, acolhedora..." rows="1" style="min-height:48px"></textarea>
+    </div>
+  </div>
+
+  <!-- 5. PERSONALIDADE -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-num">05</div>
+      <h2 class="section-title">Personalidade da Marca</h2>
+    </div>
+    <p class="sel-count" id="words-count">Seleciona até 5 palavras que descrevem a Ortus</p>
+    <div class="word-grid" id="word-grid"></div>
+    <div class="field" style="margin-top:20px">
+      <label>Que características NÃO queres associar à marca?</label>
+      <textarea id="q12" placeholder="Ex: infantil, formal, fria, comercial..."></textarea>
+    </div>
+  </div>
+
+  <!-- 6. COMUNICAÇÃO -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-num">06</div>
+      <h2 class="section-title">Tom de Comunicação</h2>
+    </div>
+    <div class="field">
+      <label>Como deve soar a comunicação da marca?</label>
+      <textarea id="q13" placeholder="Ex: próxima mas profissional, inspiradora, direta..."></textarea>
+    </div>
+    <div class="field">
+      <label>Que tipo de linguagem deve ser evitada?</label>
+      <textarea id="q14" placeholder="Ex: demasiado técnica, infantilizada, excessivamente formal..."></textarea>
+    </div>
+  </div>
+
+  <!-- 7. CORES -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-num">07</div>
+      <h2 class="section-title">Identidade Visual · Cores</h2>
+    </div>
+    <p class="sel-count">Escolhe a paleta que mais se aproxima da Ortus</p>
+    <div class="palette-grid" id="palette-grid"></div>
+    <div class="custom-colors">
+      <div>
+        <p class="color-pick-label">Tens uma cor específica em mente?</p>
+        <div class="color-pick">
+          <input type="color" id="cc1" value="#1a1a1a">
+          <input type="text" id="ct1" value="#1a1a1a" maxlength="7">
+        </div>
+      </div>
+      <div>
+        <p class="color-pick-label">Cor secundária (opcional)</p>
+        <div class="color-pick">
+          <input type="color" id="cc2" value="#c8bfb0">
+          <input type="text" id="ct2" value="#c8bfb0" maxlength="7">
+        </div>
+      </div>
+    </div>
+    <div class="field" style="margin-top:20px">
+      <label>Cores a evitar</label>
+      <textarea id="q15" placeholder="Ex: laranja, amarelo néon, verde..." style="min-height:48px"></textarea>
+    </div>
+  </div>
+
+  <!-- 8. TIPOGRAFIA -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-num">08</div>
+      <h2 class="section-title">Identidade Visual · Tipografia</h2>
+    </div>
+    <p class="font-sel-hint" id="font-hint">Escolhe até 2 fontes que sentes que representam a Ortus</p>
+    <div class="font-grid" id="font-grid"></div>
+  </div>
+
+  <!-- 9. REFERÊNCIAS -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-num">09</div>
+      <h2 class="section-title">Referências e Inspirações</h2>
+    </div>
+    <div class="field">
+      <label>Que escolas, marcas ou projetos admiras visualmente?</label>
+      <textarea id="q16" placeholder="Ex: Royal Academy of Dance, Nike, marcas minimalistas, escolas de ballet..."></textarea>
+    </div>
+    <div class="field">
+      <label>Links ou referências visuais</label>
+      <textarea id="q17" placeholder="Cola links de Instagram, websites, imagens que te inspiram..."></textarea>
+    </div>
+    <div class="field">
+      <label>O que NÃO queres que a marca pareça?</label>
+      <textarea id="q18" placeholder="Ex: demasiado infantil, muito corporate, datada..."></textarea>
+    </div>
+  </div>
+
+  <!-- 10. NOTAS -->
+  <div class="section" style="border-bottom:none; margin-bottom:0; padding-bottom:0">
+    <div class="section-header">
+      <div class="section-num">10</div>
+      <h2 class="section-title">Notas Finais</h2>
+    </div>
+    <div class="field">
+      <label>Existe alguma ideia, valor ou detalhe importante que ainda não foi mencionado?</label>
+      <textarea id="q19" placeholder="Qualquer contexto extra que consideres relevante..."></textarea>
+    </div>
+  </div>
+
+</div>
+</div>
+
+<!-- SUBMIT -->
+<div class="submit-area">
+  <div class="container">
+    <div class="divider-line"></div>
+    <div class="email-field">
+      <label>O teu nome (para identificar a resposta)</label>
+      <input type="text" id="client-name" placeholder="Ex: Ana Martins">
+    </div>
+    <p class="submit-note">Ao clicar em enviar, abre-se o teu email com todas as respostas<br>já formatadas e prontas a enviar.</p>
+    <button class="btn-send" onclick="sendEmail()">Enviar Briefing</button>
+  </div>
+</div>
+
+<script>
+const words = [
+  'Inspiradora','Transformadora','Rigorosa','Criativa','Acolhedora',
+  'Apaixonada','Profissional','Artística','Dinâmica','Autêntica',
+  'Elegante','Jovem','Inovadora','Dedicada','Expressiva',
+  'Inclusiva','Sofisticada','Enérgica','Séria','Livre'
+];
+
+const palettes = [
+  { name:'Roxo & Dourado', desc:'Elegância e prestígio', colors:['#26215C','#534AB7','#7F77DD','#EF9F27','#FAEEDA'] },
+  { name:'Verde & Creme', desc:'Natural e sereno', colors:['#085041','#1D9E75','#9FE1CB','#f5f0e8','#fdfcf9'] },
+  { name:'Rosa & Nude', desc:'Feminino e sofisticado', colors:['#4B1528','#D4537E','#F4C0D1','#fdf0f4','#fdfaf8'] },
+  { name:'Preto & Cobre', desc:'Moderno e ousado', colors:['#1a1a1a','#3a3a3a','#7a7a7a','#b87333','#f5f0e8'] },
+  { name:'Azul Profundo', desc:'Confiança e rigor', colors:['#042C53','#185FA5','#378ADD','#B5D4F4','#f0f6fd'] },
+  { name:'Terracota & Bege', desc:'Quente e acolhedor', colors:['#4A1B0C','#993C1D','#D85A30','#F5C4B3','#fdf6f2'] },
+  { name:'Preto & Branco', desc:'Minimalista e atemporal', colors:['#0a0a0a','#2a2a2a','#888888','#d4d4d4','#fafafa'] },
+  { name:'Sage & Dourado', desc:'Refinado e botânico', colors:['#2d3b2d','#5a7a5a','#8fad8f','#c8b97a','#f8f5ec'] },
+];
+
+const fonts = [
+  { name:'Playfair Display', family:"'Playfair Display', serif", tag:'Clássico · Elegante' },
+  { name:'Cormorant Garamond', family:"'Cormorant Garamond', serif", tag:'Refinado · Editorial' },
+  { name:'Italiana', family:"'Italiana', serif", tag:'Artístico · Exclusivo' },
+  { name:'Libre Baskerville', family:"'Libre Baskerville', serif", tag:'Tradicional · Sólido' },
+  { name:'Montserrat', family:"'Montserrat', sans-serif", tag:'Moderno · Geométrico' },
+  { name:'DM Sans', family:"'DM Sans', sans-serif", tag:'Clean · Contemporâneo' },
+  { name:'Poppins', family:"'Poppins', sans-serif", tag:'Amigável · Atual' },
+  { name:'Josefin Sans', family:"'Josefin Sans', sans-serif", tag:'Leve · Minimalista' },
+  { name:'Space Grotesk', family:"'Space Grotesk', sans-serif", tag:'Técnico · Único' },
+  { name:'Barlow', family:"'Barlow', sans-serif", tag:'Neutro · Versátil' },
+  { name:'Bebas Neue', family:"'Bebas Neue', sans-serif", tag:'Bold · Impactante' },
+  { name:'Quasimoda', family:"'DM Sans', sans-serif", tag:'Geométrico · Friendly' },
+];
+
+let selWords = [];
+let selPalette = null;
+let selFonts = [];
+
+function buildWords() {
+  const g = document.getElementById('word-grid');
+  words.forEach(w => {
+    const c = document.createElement('button');
+    c.type = 'button';
+    c.className = 'word-chip';
+    c.textContent = w;
+    c.onclick = () => {
+      if (selWords.includes(w)) {
+        selWords = selWords.filter(x => x !== w);
+        c.classList.remove('sel');
+      } else if (selWords.length < 5) {
+        selWords.push(w);
+        c.classList.add('sel');
+      }
+      document.getElementById('words-count').textContent = `${selWords.length} / 5 selecionadas`;
+      updateProgress();
+    };
+    g.appendChild(c);
+  });
+}
+
+function buildPalettes() {
+  const g = document.getElementById('palette-grid');
+  palettes.forEach(p => {
+    const c = document.createElement('div');
+    c.className = 'palette-card';
+    const sw = p.colors.map(cl => `<span style="background:${cl}"></span>`).join('');
+    c.innerHTML = `<div class="palette-swatches">${sw}</div><div class="palette-name">${p.name}</div><div class="palette-desc">${p.desc}</div>`;
+    c.onclick = () => {
+      document.querySelectorAll('.palette-card').forEach(x => x.classList.remove('sel'));
+      c.classList.add('sel');
+      selPalette = p.name;
+      updateProgress();
+    };
+    g.appendChild(c);
+  });
+}
+
+function buildFonts() {
+  const g = document.getElementById('font-grid');
+  fonts.forEach(f => {
+    const c = document.createElement('div');
+    c.className = 'font-card';
+    c.innerHTML = `<div class="font-preview" style="font-family:${f.family}">Ortus</div><div class="font-meta"><span class="font-name">${f.name}</span><span class="font-style-tag">${f.tag}</span></div>`;
+    c.onclick = () => {
+      if (selFonts.includes(f.name)) {
+        selFonts = selFonts.filter(x => x !== f.name);
+        c.classList.remove('sel');
+      } else if (selFonts.length < 2) {
+        selFonts.push(f.name);
+        c.classList.add('sel');
+      }
+      const rem = 2 - selFonts.length;
+      document.getElementById('font-hint').textContent = selFonts.length === 0
+        ? 'Escolhe até 2 fontes que sentes que representam a Ortus'
+        : selFonts.length === 2
+          ? `Selecionadas: ${selFonts.join(' + ')}`
+          : `${selFonts[0]} selecionada — podes escolher mais uma`;
+      updateProgress();
+    };
+    g.appendChild(c);
+  });
+}
+
+function syncColor(cid, tid) {
+  const ci = document.getElementById(cid);
+  const ti = document.getElementById(tid);
+  ci.addEventListener('input', () => { ti.value = ci.value; });
+  ti.addEventListener('input', () => { if (/^#[0-9a-fA-F]{6}$/.test(ti.value)) ci.value = ti.value; });
+}
+syncColor('cc1','ct1');
+syncColor('cc2','ct2');
+
+function val(id) { return (document.getElementById(id)||{}).value || ''; }
+
+function updateProgress() {
+  const fields = ['q1','q2','q3','q5','q7','q10','q13','q16'];
+  let filled = fields.filter(id => val(id).trim()).length;
+  if (selWords.length > 0) filled++;
+  if (selPalette) filled++;
+  if (selFonts.length > 0) filled++;
+  const pct = Math.round((filled / (fields.length + 3)) * 100);
+  document.getElementById('prog').style.width = pct + '%';
+  document.getElementById('prog-label').textContent = pct + '% completo';
+}
+
+document.querySelectorAll('textarea, input[type="text"]').forEach(el => {
+  el.addEventListener('input', updateProgress);
+});
+
+function sendEmail() {
+  const name = val('client-name') || 'Cliente';
+
+  const body = `BRIEFING DE MARCA — ORTUS SCHOOL DANCE
+Preenchido por: ${name}
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+01 · VISÃO DO PROJETO
+───────────────────
+Descrição numa frase:
+${val('q1') || '—'}
+
+Motivação para criar a escola:
+${val('q2') || '—'}
+
+Visão a longo prazo:
+${val('q3') || '—'}
+
+Reconhecimento daqui a 5 anos:
+${val('q4') || '—'}
+
+02 · PROPÓSITO E IMPACTO
+───────────────────────
+Impacto nos alunos:
+${val('q5') || '—'}
+
+Principal transformação:
+${val('q6') || '—'}
+
+03 · PÚBLICO-ALVO
+─────────────────
+Alunos ideais:
+${val('q7') || '—'}
+
+O que procuram:
+${val('q8') || '—'}
+
+Preocupações dos pais:
+${val('q9') || '—'}
+
+04 · POSICIONAMENTO
+───────────────────
+Diferenciação:
+${val('q10') || '—'}
+
+3 palavras da marca:
+${val('q11') || '—'}
+
+05 · PERSONALIDADE
+──────────────────
+Palavras selecionadas: ${selWords.length ? selWords.join(', ') : '—'}
+
+Características a evitar:
+${val('q12') || '—'}
+
+06 · COMUNICAÇÃO
+────────────────
+Tom de comunicação:
+${val('q13') || '—'}
+
+Linguagem a evitar:
+${val('q14') || '—'}
+
+07 · CORES
+──────────
+Paleta escolhida: ${selPalette || '—'}
+Cor principal: ${val('ct1')}
+Cor secundária: ${val('ct2')}
+Cores a evitar: ${val('q15') || '—'}
+
+08 · TIPOGRAFIA
+───────────────
+Fontes escolhidas: ${selFonts.length ? selFonts.join(' + ') : '—'}
+
+09 · REFERÊNCIAS
+────────────────
+Marcas/escolas admiradas:
+${val('q16') || '—'}
+
+Links e referências:
+${val('q17') || '—'}
+
+O que não quer:
+${val('q18') || '—'}
+
+10 · NOTAS FINAIS
+─────────────────
+${val('q19') || '—'}
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+Ortus School Dance · Brand Discovery`;
+
+  const subject = encodeURIComponent(`Briefing Ortus School Dance — ${name}`);
+  const bodyEncoded = encodeURIComponent(body);
+
+  window.location.href = `mailto:mariaemf1998@gmail.com?subject=${subject}&body=${bodyEncoded}`;
+}
+
+buildWords();
+buildPalettes();
+buildFonts();
+</script>
+<footer style="padding:28px 0; border-top:1px solid #2e2c2a; text-align:center; background:#111110;">
+  <p style="font-family:'Montserrat',sans-serif; font-size:9px; letter-spacing:0.2em; text-transform:uppercase; color:#5a5550;">Tratamento criativo por <span style="color:#c8b99a;">creative.bymary</span> &nbsp;·&nbsp; Ortus School Dance &nbsp;·&nbsp; 2026</p>
+</footer>
+</body>
+</html>
