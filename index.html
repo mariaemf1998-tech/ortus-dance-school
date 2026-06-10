@@ -429,6 +429,32 @@
     background: var(--border);
     margin: 0 auto 48px;
   }
+
+  @media (max-width: 600px) {
+    .page-header { padding: 40px 20px 32px; }
+    .page-header h1 { font-size: clamp(28px, 11vw, 56px); letter-spacing: 0.1em; }
+    .page-header p { font-size: 12px; }
+    .container { padding: 0 16px; }
+    .form-body { padding: 40px 0 60px; }
+    .section { margin-bottom: 48px; padding-bottom: 48px; }
+    .section-title { font-size: 28px; }
+    .palette-grid { grid-template-columns: 1fr 1fr; }
+    .font-grid { grid-template-columns: 1fr; }
+    .custom-colors { grid-template-columns: 1fr; }
+    .font-preview { font-size: 24px; }
+    .progress-inner { padding: 0 16px; }
+    .word-chip { font-size: 11px; padding: 6px 12px; }
+    .btn-send { width: 100%; padding: 16px; font-size: 18px; }
+    .email-field { max-width: 100%; }
+    .submit-area { padding: 40px 16px 56px; }
+    .divider-ornament { margin-bottom: 36px; }
+    .field textarea { min-height: 64px; }
+  }
+
+  @media (max-width: 380px) {
+    .palette-grid { grid-template-columns: 1fr; }
+    .page-header h1 { font-size: clamp(24px, 10vw, 40px); }
+  }
 </style>
 </head>
 <body>
@@ -775,100 +801,60 @@ document.querySelectorAll('textarea, input[type="text"]').forEach(el => {
 
 function sendEmail() {
   const name = val('client-name') || 'Cliente';
+  const btn = document.querySelector('.btn-send');
 
-  const body = `BRIEFING DE MARCA — ORTUS SCHOOL DANCE
-Preenchido por: ${name}
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  const data = {
+    '_subject': 'Briefing Ortus School Dance — ' + name,
+    'Nome': name,
+    '01_Descricao': val('q1'),
+    '01_Motivacao': val('q2'),
+    '01_Visao_Longo_Prazo': val('q3'),
+    '01_Reconhecimento_5anos': val('q4'),
+    '02_Impacto_Alunos': val('q5'),
+    '02_Transformacao': val('q6'),
+    '03_Publico_Alvo': val('q7'),
+    '03_O_que_procuram': val('q8'),
+    '03_Preocupacoes_Pais': val('q9'),
+    '04_Diferenciacao': val('q10'),
+    '04_3_Palavras': val('q11'),
+    '05_Palavras_Selecionadas': selWords.join(', ') || '—',
+    '05_Caracteristicas_Evitar': val('q12'),
+    '06_Tom_Comunicacao': val('q13'),
+    '06_Linguagem_Evitar': val('q14'),
+    '07_Paleta_Escolhida': selPalette || '—',
+    '07_Cor_Principal': val('ct1'),
+    '07_Cor_Secundaria': val('ct2'),
+    '07_Cores_Evitar': val('q15'),
+    '08_Fontes_Escolhidas': selFonts.join(' + ') || '—',
+    '09_Referencias': val('q16'),
+    '09_Links': val('q17'),
+    '09_Nao_Quer': val('q18'),
+    '10_Notas_Finais': val('q19'),
+  };
 
-01 · VISÃO DO PROJETO
-───────────────────
-Descrição numa frase:
-${val('q1') || '—'}
+  btn.textContent = 'A enviar...';
+  btn.disabled = true;
 
-Motivação para criar a escola:
-${val('q2') || '—'}
-
-Visão a longo prazo:
-${val('q3') || '—'}
-
-Reconhecimento daqui a 5 anos:
-${val('q4') || '—'}
-
-02 · PROPÓSITO E IMPACTO
-───────────────────────
-Impacto nos alunos:
-${val('q5') || '—'}
-
-Principal transformação:
-${val('q6') || '—'}
-
-03 · PÚBLICO-ALVO
-─────────────────
-Alunos ideais:
-${val('q7') || '—'}
-
-O que procuram:
-${val('q8') || '—'}
-
-Preocupações dos pais:
-${val('q9') || '—'}
-
-04 · POSICIONAMENTO
-───────────────────
-Diferenciação:
-${val('q10') || '—'}
-
-3 palavras da marca:
-${val('q11') || '—'}
-
-05 · PERSONALIDADE
-──────────────────
-Palavras selecionadas: ${selWords.length ? selWords.join(', ') : '—'}
-
-Características a evitar:
-${val('q12') || '—'}
-
-06 · COMUNICAÇÃO
-────────────────
-Tom de comunicação:
-${val('q13') || '—'}
-
-Linguagem a evitar:
-${val('q14') || '—'}
-
-07 · CORES
-──────────
-Paleta escolhida: ${selPalette || '—'}
-Cor principal: ${val('ct1')}
-Cor secundária: ${val('ct2')}
-Cores a evitar: ${val('q15') || '—'}
-
-08 · TIPOGRAFIA
-───────────────
-Fontes escolhidas: ${selFonts.length ? selFonts.join(' + ') : '—'}
-
-09 · REFERÊNCIAS
-────────────────
-Marcas/escolas admiradas:
-${val('q16') || '—'}
-
-Links e referências:
-${val('q17') || '—'}
-
-O que não quer:
-${val('q18') || '—'}
-
-10 · NOTAS FINAIS
-─────────────────
-${val('q19') || '—'}
-
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-Ortus School Dance · Brand Discovery`;
-
-  const subject = encodeURIComponent(`Briefing Ortus School Dance — ${name}`);
-  const bodyEncoded = encodeURIComponent(body);
-
-  window.location.href = `mailto:mariaemf1998@gmail.com?subject=${subject}&body=${bodyEncoded}`;
+  fetch('https://formspree.io/f/mlgklzjd', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+    body: JSON.stringify(data)
+  })
+  .then(res => res.json())
+  .then(data => {
+    if (data.ok) {
+      btn.textContent = 'Enviado com sucesso ✓';
+      btn.style.background = '#2a6a4a';
+      btn.style.color = '#fff';
+    } else {
+      btn.textContent = 'Erro — tenta novamente';
+      btn.disabled = false;
+    }
+  })
+  .catch(() => {
+    btn.textContent = 'Erro — tenta novamente';
+    btn.disabled = false;
+  });
 }
 
 buildWords();
